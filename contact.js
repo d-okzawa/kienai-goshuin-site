@@ -1,8 +1,10 @@
-// 公開後は回答者用 URL をこの1か所に入力します。
-const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdugP5HzZB6Fmi-izITlqbpiTvq-f_YeGlpPm4ocnnQBnF_Pg/viewform';
-if (formUrl) {
-  const link = document.querySelector('#form-link');
-  link.href = formUrl;
-  link.hidden = false;
-  document.querySelector('#contact-pending').hidden = true;
+const link = document.querySelector('#form-link');
+const params = new URLSearchParams(location.search);
+const fields = [
+  ['entry.183902734', params.get('v')],
+  ['entry.464967877', params.get('d')],
+].filter(([, value]) => value);
+if (fields.length) {
+  link.href += '?usp=pp_url&' + fields.map(([name, value]) => name + '=' + encodeURIComponent(value)).join('&');
 }
+location.replace(link.href);
